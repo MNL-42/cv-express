@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CV Express</title>
 <meta name="description" content="Préparer un CV clair pour un stage ou un premier emploi en RDC. Commande par WhatsApp, livraison en PDF.">
 <meta property="og:title" content="CV Express">
@@ -67,6 +67,50 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 details p{padding-bottom:14px;color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;text-align:center}
+
+/* Responsive mobile-first renforcé */
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+.wrap{width:100%;max-width:760px;padding-inline:clamp(12px,3vw,24px)}
+img,svg,video,iframe{max-width:100%;height:auto}
+input,select,button,a{max-width:100%;min-width:0}
+h1,h2,h3,p,li,a,button{overflow-wrap:anywhere}
+.hero,.card,.price,.cv,details{min-width:0}
+.prices{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.price{grid-template-columns:minmax(0,1fr) auto}
+.price p{overflow-wrap:anywhere}
+.btn,.ghost{white-space:normal;line-height:1.3}
+@media(max-width:480px){
+ .wrap{gap:22px;padding-block:12px 32px;padding-inline:12px}
+ .hero{padding:clamp(17px,5vw,24px);border-radius:16px}
+ h1{font-size:clamp(1.75rem,8vw,2.3rem)}
+ h2{font-size:clamp(1.2rem,5vw,1.45rem)}
+ .price{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:12px}
+ .price .amt{font-size:1.25rem}
+ .card{padding:13px}
+ .steps li{grid-template-columns:30px minmax(0,1fr);gap:9px}
+ .steps li::before{width:30px;height:30px}
+ .cv{overflow-wrap:anywhere}
+ .row{flex-direction:column}
+ .row>*{width:100%;flex:1 1 auto}
+}
+@media(max-width:340px){
+ body{font-size:15px}
+ .wrap{padding-inline:9px}
+ .hero{padding:15px}
+ .btn,.ghost{width:100%;padding-inline:12px}
+ .price{grid-template-columns:minmax(0,1fr)}
+ .price p{grid-column:1}
+}
+@media(min-width:900px){
+ .wrap{max-width:980px;padding-block:36px 64px;gap:34px}
+ .hero{padding:clamp(28px,4vw,52px)}
+ .prices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
